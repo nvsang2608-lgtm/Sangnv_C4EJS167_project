@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Thú cưng của tôi</title>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+<header class="bg-sky-700 py-6 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-6xl mx-auto flex items-center justify-between">
+    <h1 class="text-2xl font-bold text-white">Thú cưng của tôi</h1>
+    <img class="h-8 w-auto" src="/Sangnv_C4EJS167_Project/logogoc.png" alt="MODAS PET">
+  </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <div class="bg-white rounded-lg shadow p-6">
+
+    <div class="sm:flex sm:items-center sm:justify-between mb-4">
+      <h2 class="text-lg font-medium text-gray-900">Danh sách thú cưng của bạn</h2>
+      <button id="btnAddPet" type="button" class="mt-3 sm:mt-0 inline-flex items-center rounded-md bg-sky-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-sky-700">
+        + Thêm thú cưng
+      </button>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="min-w-full divide-y divide-gray-200">
+        <thead class="bg-gray-50">
+          <tr>
+            <th class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">Tên thú cưng</th>
+            <th class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">Loài</th>
+            <th class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">Giống</th>
+            <th class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">Tuổi</th>
+            <th class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">Tình trạng sức khỏe</th>
+            <th class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">Lịch sử tiêm</th>
+            <th class="px-4 py-3 text-right text-xs font-medium uppercase tracking-wider text-gray-500">Hành động</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200 bg-white" id="petTableBody"></tbody>
+      </table>
+      <div id="emptyState" class="hidden text-center py-10 text-gray-500 text-sm">
+        Bạn chưa có thú cưng nào. Bấm "+ Thêm thú cưng" để bắt đầu.
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<div id="petModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50 px-4">
+  <div class="bg-white rounded-lg shadow-lg w-full max-w-md p-6 max-h-[90vh] overflow-y-auto">
+    <div class="flex items-center justify-between mb-4">
+      <h3 id="petModalTitle" class="text-lg font-medium text-gray-900">Thêm thú cưng mới</h3>
+      <button id="btnClosePetModal" type="button" class="text-gray-400 hover:text-gray-600 text-xl leading-none">&times;</button>
+    </div>
+
+    <form id="petForm" class="space-y-4">
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Tên thú cưng</label>
+        <input type="text" id="petTen" class="mt-1 block w-full rounded-md border border-gray-300 py-2 px-3 shadow-sm focus:border-sky-500 focus:outline-none focus:ring-sky-500 sm:text-sm">
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Loài</label>
+        <input type="text" id="petLoai" placeholder="Chó, Mèo,..." class="mt-1 block w-full rounded-md border border-gray-300 py-2 px-3 shadow-sm focus:border-sky-500 focus:outline-none focus:ring-sky-500 sm:text-sm">
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Giống</label>
+        <input type="text" id="petGiong" class="mt-1 block w-full rounded-md border border-gray-300 py-2 px-3 shadow-sm focus:border-sky-500 focus:outline-none focus:ring-sky-500 sm:text-sm">
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Tuổi</label>
+        <input type="number" id="petTuoi" min="0" class="mt-1 block w-full rounded-md border border-gray-300 py-2 px-3 shadow-sm focus:border-sky-500 focus:outline-none focus:ring-sky-500 sm:text-sm">
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Tình trạng sức khỏe</label>
+        <select id="petSucKhoe" class="mt-1 block w-full rounded-md border border-gray-300 py-2 px-3 shadow-sm focus:border-sky-500 focus:outline-none focus:ring-sky-500 sm:text-sm">
+          <option value="Khỏe mạnh">Khỏe mạnh</option>
+          <option value="Đang điều trị">Đang điều trị</option>
+          <option value="Cần theo dõi">Cần theo dõi</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Lịch sử tiêm phòng</label>
+        <textarea id="petLichSuTiem" rows="3" placeholder="Ví dụ: Dại - 12/03/2025, 5 bệnh - 01/06/2025"
+          class="mt-1 block w-full rounded-md border border-gray-300 py-2 px-3 shadow-sm focus:border-sky-500 focus:outline-none focus:ring-sky-500 sm:text-sm"></textarea>
+      </div>
+
+      <div class="flex justify-end gap-3 pt-2">
+        <button id="btnCancelPetModal" type="button" class="rounded-md border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50">Hủy</button>
+        <button type="submit" class="rounded-md bg-sky-600 px-4 py-2 text-sm font-medium text-white hover:bg-sky-700">Lưu</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="login-guard.js"></script>
+<script src="my-pets.js"></script>
+</body>
+</html>
